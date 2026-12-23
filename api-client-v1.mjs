@@ -1,0 +1,5 @@
+export async function requestAnswer({key,messages,signal,fetchImpl=fetch}){
+ const response=await fetchImpl('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model:'gpt-5.4-mini',messages,max_completion_tokens:700,reasoning_effort:'none',stream:false,store:false}),signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+ if(!response.ok){const errors={401:'OpenAI rejected the API key. Check it and reconnect.',403:'This key does not have permission to use this model. Check project permissions.',429:'OpenAI quota or rate limit reached. Check API billing or try again shortly.'};throw Error(errors[response.status]||(response.status>=500?'OpenAI is temporarily unavailable. Please retry.':'OpenAI could not process this request. Check the API project configuration.'))}
+ const data=await response.json();const text=data.choices?.[0]?.message?.content;if(typeof text!=='string'||!text.trim())throw Error('The model returned an empty answer. Please retry.');return text;
+}
