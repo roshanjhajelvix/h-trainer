@@ -1,14 +1,18 @@
 # H-Trainer product demo
 
-Private project owned by the Jelvix GitHub account roshanjhajelvix.
+Project owned by the Jelvix GitHub account roshanjhajelvix.
+
+## Live demo
+
+https://roshanjhajelvix.github.io/h-trainer/
+
+Public GitHub Pages site. No ChatGPT or GitHub sign-in is required.
 
 ## Run
 
-Serve this directory with Python 3:
-
     python3 -m http.server 8765
 
-Open http://localhost:8765. No build or package installation is required. Deploy this directory to any static HTTPS host.
+Open http://localhost:8765. No build or package installation is required.
 
 ## Test
 
